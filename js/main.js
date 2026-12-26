@@ -1,4 +1,4 @@
-import {getUpcomingGymClasses, bookGymClass} from "./api.js";
+import {getUpcomingGymClasses, bookGymClass, cancelGymClassBooking} from "./api.js";
 import {renderGymClasses, renderStatus} from "./render.js";
 
 const BOOKING_ERROR_MESSAGES = {
@@ -9,11 +9,16 @@ const BOOKING_ERROR_MESSAGES = {
     INVALID_REQUEST: "Please enter a valid email address."
 };
 
+const CANCELLATION_ERROR_MESSAGES = {
+    CLASS_NOT_FOUND: "Gym class not found.",
+    INVALID_REQUEST: "Please enter a valid email address."
+};
+
 async function showUpcomingGymClasses() {
     renderStatus("Loading classes…");
     try {
         const gymClasses = await getUpcomingGymClasses();
-        renderGymClasses(gymClasses, handleBooking);
+        renderGymClasses(gymClasses, handleBooking, handleCancellation);
     } catch (error) {
         renderStatus("Could not load the classes. Please try again later.");
         console.error(error);
@@ -30,4 +35,14 @@ async function handleBooking(classId, email) {
     }
 }
 
-showUpcomingGymClasses();
+async function handleCancellation(classId, email) {
+    try {
+        await cancelGymClassBooking(classId, email);
+        await showUpcomingGymClasses();
+        renderStatus("Gym class booking cancelled!");
+    } catch (error) {
+        renderStatus(CANCELLATION_ERROR_MESSAGES[error.message] ?? "Could not cancel the gym class booking. Please try again.");
+    }
+}
+
+await showUpcomingGymClasses();
