@@ -7,3 +7,17 @@ export async function getUpcomingGymClasses() {
     }
     return await response.json();
 }
+
+
+export async function bookGymClass(classId, email) {
+    const response = await fetch(`${API_BASE_URL}/classes/${classId}/bookings`, {
+        method : "POST",
+        headers : {"Content-Type": "application/json"},
+        body : JSON.stringify({email})
+    });
+
+    if (!response.ok) {
+        const apiError = await response.json();
+        throw new Error(apiError.error);
+    }
+}
