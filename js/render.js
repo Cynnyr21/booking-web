@@ -12,6 +12,7 @@ export function renderGymClasses(gymClasses, onBook, onCancel) {
 
 function createGymClassItem(gymClass, onBook, onCancel) {
     const gymClassItem = document.createElement("li");
+    gymClassItem.className = "gym-class-card";
     gymClassItem.textContent =
         `${gymClass.name} with ${gymClass.coach} · ${formatStartTime(gymClass.startTime)} · ${gymClass.spotsLeft} spots left`;
 
@@ -32,6 +33,7 @@ function createBookForm(gymClass, onBook, onCancel) {
     bookButton.textContent = "Book";
 
     const cancelButton = document.createElement("button");
+    cancelButton.className = "cancel-button";
     cancelButton.type = "button";
     cancelButton.textContent = "Cancel booking";
     cancelButton.addEventListener("click", () => {
@@ -42,6 +44,7 @@ function createBookForm(gymClass, onBook, onCancel) {
     });
 
     const bookForm = document.createElement("form");
+    bookForm.className = "booking-form";
     bookForm.append(emailInput, bookButton, cancelButton);
     bookForm.addEventListener("submit", (event) => {
         event.preventDefault();
