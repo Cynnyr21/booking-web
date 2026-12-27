@@ -29,13 +29,13 @@ function handleCancel() {
 </script>
 
 <template>
-  <li>
+  <li class="gym-class-card">
     {{ gymClass.name }} with {{ gymClass.coach }} · {{ formatStartTime(gymClass.startTime) }} ·
     {{ gymClass.spotsLeft }} {{ gymClass.spotsLeft === 1 ? 'spot' : 'spots' }} left
-    <form @submit.prevent="handleBook">
+    <form class="booking-form" @submit.prevent="handleBook">
       <input ref="emailInput" v-model="email" type="email" placeholder="Your email" required />
       <button type="submit">Book</button>
-      <button type="button" @click="handleCancel">Cancel booking</button>
+      <button class="cancel-button" type="button" @click="handleCancel">Cancel booking</button>
     </form>
   </li>
 </template>

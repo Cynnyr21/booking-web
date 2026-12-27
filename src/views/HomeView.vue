@@ -61,7 +61,7 @@ onMounted(showUpcomingGymClasses)
 
 <template>
   <p class="status">{{ statusMessage }}</p>
-  <ul>
+  <ul class="gym-class-list">
     <GymClassCard
       v-for="gymClass in gymClasses"
       :key="gymClass.id"
