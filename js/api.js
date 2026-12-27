@@ -1,4 +1,6 @@
-const API_BASE_URL = "http://localhost:8080";
+const API_BASE_URL = window.location.hostname === "localhost"
+    ? "http://localhost:8080"
+    : "https://booking-api.salmonplant-04e74790.northcentralus.azurecontainerapps.io";
 
 export async function getUpcomingGymClasses() {
     const response = await fetch(`${API_BASE_URL}/classes`);
