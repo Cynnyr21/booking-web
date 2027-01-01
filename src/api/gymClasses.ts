@@ -1,7 +1,15 @@
-export interface GymClass {
+export interface GymClassTypeSummary {
   id: string
   name: string
+  level: string
+  durationMinutes: number
+}
+
+export interface GymClass {
+  id: string
+  classType: GymClassTypeSummary
   coach: string
+  room: string
   startTime: string
   capacity: number
   spotsLeft: number
