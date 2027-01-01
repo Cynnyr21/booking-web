@@ -30,7 +30,7 @@ function handleCancel() {
 
 <template>
   <li class="gym-class-card">
-    {{ gymClass.name }} with {{ gymClass.coach }} · {{ formatStartTime(gymClass.startTime) }} ·
+    {{ gymClass.classType.name }} with {{ gymClass.coach }} · {{ gymClass.room }} · {{ formatStartTime(gymClass.startTime) }} ·
     {{ gymClass.spotsLeft }} {{ gymClass.spotsLeft === 1 ? 'spot' : 'spots' }} left
     <form class="booking-form" @submit.prevent="handleBook">
       <input ref="emailInput" v-model="email" type="email" placeholder="Your email" required />
